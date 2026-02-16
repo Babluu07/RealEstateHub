@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RealEstateHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+     <link rel="icon" type="image/x-icon" href="house-check-fill.svg">
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="index.html">RealEstateHub</a></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="buy.html">Buy</a>
+            <a href="sell.html">Sell</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="header-buttons">
+            <a href="dashboard.html" class="btn btn-primary">Dashboard</a>
+            <a href="login.html" class="btn btn-outline">Logout</a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="dashboard-sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <h3>John Doe</h3>
+                <p>john.doe@email.com</p>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><span class="menu-icon">📊</span> Overview</a></li>
+                <li><a href="#"><span class="menu-icon">🏠</span> My Properties</a></li>
+                <li><a href="#"><span class="menu-icon">❤️</span> Favorites</a></li>
+                <li><a href="#"><span class="menu-icon">📝</span> Messages</a></li>
+                <li><a href="#"><span class="menu-icon">⚙️</span> Settings</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dashboard-main">
+            <div class="dashboard-header">
+                <h1>Welcome back, John!</h1>
+                <div class="date-display">Monday, March 15, 2024</div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏠</div>
+                    <div class="stat-info">
+                        <h3>Total Properties</h3>
+                        <div class="stat-number">12</div>
+                        <div class="stat-change">+2 this month</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👁️</div>
+                    <div class="stat-info">
+                        <h3>Total Views</h3>
+                        <div class="stat-number">1,234</div>
+                        <div class="stat-change">+15.5%</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">❤️</div>
+                    <div class="stat-info">
+                        <h3>Favorites</h3>
+                        <div class="stat-number">28</div>
+                        <div class="stat-change">+5 this week</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-info">
+                        <h3>Messages</h3>
+                        <div class="stat-number">8</div>
+                        <div class="stat-change">3 unread</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Properties Section -->
+            <div class="section-title">
+                <h2>My Properties</h2>
+                <a href="sell.html" class="btn btn-primary">+ Add New Property</a>
+            </div>
+
+            <div class="properties-table">
+                <div class="table-header">
+                    <div>Property</div>
+                    <div>Price</div>
+                    <div>Status</div>
+                    <div>Views</div>
+                    <div>Added</div>
+                    <div>Actions</div>
+                </div>
+
+                <div class="table-row">
+                    <div class="property-info">
+                        <div class="property-thumb" style="background-image: url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+                        <div>Modern Family Home</div>
+                    </div>
+                    <div>$450,000</div>
+                    <div><span class="status-badge status-active">Active</span></div>
+                    <div>245</div>
+                    <div>Mar 10, 2024</div>
+                    <div class="action-buttons">
+                        <button class="action-btn">✏️</button>
+                        <button class="action-btn">👁️</button>
+                        <button class="action-btn">🗑️</button>
+                    </div>
+                </div>
+
+                <div class="table-row">
+                    <div class="property-info">
+                        <div class="property-thumb" style="background-image: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+                        <div>Luxury Apartment</div>
+                    </div>
+                    <div>$325,000</div>
+                    <div><span class="status-badge status-pending">Pending</span></div>
+                    <div>89</div>
+                    <div>Mar 5, 2024</div>
+                    <div class="action-buttons">
+                        <button class="action-btn">✏️</button>
+                        <button class="action-btn">👁️</button>
+                        <button class="action-btn">🗑️</button>
+                    </div>
+                </div>
+
+                <div class="table-row">
+                    <div class="property-info">
+                        <div class="property-thumb" style="background-image: url('https://images.unsplash.com/photo-1501183638710-841dd1904471?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+                        <div>Waterfront Villa</div>
+                    </div>
+                    <div>$750,000</div>
+                    <div><span class="status-badge status-sold">Sold</span></div>
+                    <div>567</div>
+                    <div>Feb 28, 2024</div>
+                    <div class="action-buttons">
+                        <button class="action-btn">✏️</button>
+                        <button class="action-btn">👁️</button>
+                        <button class="action-btn">🗑️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="section-title">
+                <h2>Recent Activity</h2>
+                <a href="#" class="view-all-link">View All</a>
+            </div>
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon">👁️</div>
+                    <div class="activity-content">
+                        <div class="activity-title">New view on Modern Family Home</div>
+                        <div class="activity-time">5 minutes ago</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">❤️</div>
+                    <div class="activity-content">
+                        <div class="activity-title">Someone favorited your Luxury Apartment</div>
+                        <div class="activity-time">1 hour ago</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">💬</div>
+                    <div class="activity-content">
+                        <div class="activity-title">New message about Waterfront Villa</div>
+                        <div class="activity-time">3 hours ago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorites Section -->
+            <div class="section-title">
+                <h2>Your Favorites</h2>
+                <a href="#" class="view-all-link">View All</a>
+            </div>
+
+            <div class="favorites-grid">
+                <div class="favorite-card">
+                    <div class="favorite-image" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                        <button class="favorite-remove">✕</button>
+                    </div>
+                    <div class="favorite-details">
+                        <div class="favorite-price">$550,000</div>
+                        <div class="favorite-title">Suburban House</div>
+                        <div class="favorite-location">📍 Denver, CO</div>
+                    </div>
+                </div>
+
+                <div class="favorite-card">
+                    <div class="favorite-image" style="background-image: url('https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                        <button class="favorite-remove">✕</button>
+                    </div>
+                    <div class="favorite-details">
+                        <div class="favorite-price">$895,000</div>
+                        <div class="favorite-title">Luxury Penthouse</div>
+                        <div class="favorite-location">📍 Chicago, IL</div>
+                    </div>
+                </div>
+
+                <div class="favorite-card">
+                    <div class="favorite-image" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                        <button class="favorite-remove">✕</button>
+                    </div>
+                    <div class="favorite-details">
+                        <div class="favorite-price">$280,000</div>
+                        <div class="favorite-title">Modern Townhouse</div>
+                        <div class="favorite-location">📍 Seattle, WA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>RealEstateHub</h3>
+                <p>Your trusted partner in real estate.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="buy.html">Buy</a></li>
+                    <li><a href="sell.html">Sell</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 RealEstateHub. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

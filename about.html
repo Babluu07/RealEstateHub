@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - RealEstateHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            background-color: #1a2634;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b35;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ff6b35;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #ff6b35;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+        }
+
+        /* Page Title */
+        .page-title {
+            background: linear-gradient(135deg, #1a2634, #2c3e50);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .page-title h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .page-title p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Container */
+        .about-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* Our Story Section */
+        .story-section {
+            background: white;
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .story-section h2 {
+            color: #1a2634;
+            font-size: 32px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .story-section h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #ff6b35;
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .story-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .story-image {
+            background: linear-gradient(135deg, #ff6b35, #ff4f1a);
+            border-radius: 10px;
+            padding: 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .story-image h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .story-image .quote {
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .story-image .author {
+            font-weight: bold;
+        }
+
+        /* Mission & Vision */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .mission-card, .vision-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .mission-card {
+            border-bottom: 4px solid #ff6b35;
+        }
+
+        .vision-card {
+            border-bottom: 4px solid #1a2634;
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .mission-card h3, .vision-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1a2634;
+        }
+
+        .mission-card p, .vision-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: white;
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .team-section h2 {
+            color: #1a2634;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .team-section > p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            background: #f9f9f9;
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #ff6b35, #ff4f1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .team-card h3 {
+            color: #1a2634;
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+
+        .team-title {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .team-bio {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .team-social a {
+            color: #999;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .team-social a:hover {
+            color: #ff6b35;
+        }
+
+        /* Values Section */
+        .values-section {
+            background: white;
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .values-section h2 {
+            color: #1a2634;
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+
+        .value-icon {
+            font-size: 48px;
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            color: #1a2634;
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: linear-gradient(135deg, #1a2634, #2c3e50);
+            border-radius: 10px;
+            padding: 50px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .testimonials-section h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ff6b35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: white;
+            border-radius: 10px;
+            padding: 60px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cta-section h2 {
+            color: #1a2634;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons .btn {
+            padding: 15px 40px;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a2634;
+            color: white;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            padding: 50px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #999;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .story-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">RealEstateHub</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="buy.html">Buy</a>
+            <a href="sell.html">Sell</a>
+            <a href="about.html" class="active">About</a>
+        </div>
+        <div>
+            <a href="login.html" class="btn btn-outline" style="margin-right: 10px;">Login</a>
+            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+    </header>
+
+    <section class="page-title">
+        <h1>About RealEstateHub</h1>
+        <p>We're on a mission to make real estate simple, transparent, and accessible for everyone</p>
+    </section>
+
+    <div class="about-container">
+        <!-- Our Story -->
+        <div class="story-section">
+            <h2>Our Story</h2>
+            <div class="story-content">
+                <div class="story-text">
+                    <p>Founded in 2015, RealEstateHub started with a simple idea: buying or selling a home should be exciting, not stressful. What began as a small team of three real estate enthusiasts in a tiny office has grown into one of the most trusted real estate platforms in the country.</p>
+                    <p>We realized that traditional real estate was complicated, confusing, and often frustrating for both buyers and sellers. So we set out to change that. By combining technology with personalized service, we've created a platform that makes the entire process smooth, transparent, and even enjoyable.</p>
+                    <p>Today, we've helped over 10,000 families find their dream homes and assisted thousands of sellers in getting the best value for their properties. But our mission remains the same: to put people first and make real estate work for everyone.</p>
+                </div>
+                <div class="story-image">
+                    <h3>From Humble Beginnings</h3>
+                    <p class="quote">"We started in a small garage with big dreams. Today, we're helping thousands of families across the country find their perfect home."</p>
+                    <p class="author">— Sujal Shrestha, Founder & CEO</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="mission-vision">
+            <div class="mission-card">
+                <div class="card-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>To simplify the real estate journey by providing transparent, technology-driven solutions that connect buyers and sellers seamlessly. We believe everyone deserves a smooth, stress-free experience when finding or selling their home.</p>
+            </div>
+            <div class="vision-card">
+                <div class="card-icon">🌟</div>
+                <h3>Our Vision</h3>
+                <p>To become the most trusted real estate platform, recognized for innovation, integrity, and exceptional customer service. We envision a future where buying or selling a home is as simple as a few clicks.</p>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">10,000+</div>
+                <div class="stat-label">Happy Families</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$2.5B</div>
+                <div class="stat-label">Properties Sold</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Expert Agents</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">25</div>
+                <div class="stat-label">Cities Nationwide</div>
+            </div>
+        </div>
+
+        <!-- Our Values -->
+        <div class="values-section">
+            <h2>Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Integrity</h3>
+                    <p>We always put our clients first and maintain the highest ethical standards in everything we do.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p>We constantly evolve and embrace new technologies to better serve our customers.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3>Empathy</h3>
+                    <p>We understand that real estate is personal. We listen, we care, and we guide with compassion.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🚀</div>
+                    <h3>Excellence</h3>
+                    <p>We strive for excellence in every interaction, every transaction, and every relationship.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section">
+            <h2>Meet Our Leadership Team</h2>
+            <p>The passionate people behind RealEstateHub who work tirelessly to make your real estate dreams come true</p>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image">SS</div>
+                    <h3>Sujal Shrestha</h3>
+                    <div class="team-title">Founder & CEO</div>
+                    <p class="team-bio">15+ years in real estate. Started RealEstateHub to simplify the home buying process.</p>
+                    <div class="team-social">
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">BB</div>
+                    <h3>Babluu</h3>
+                    <div class="team-title">Chief Operating Officer</div>
+                    <p class="team-bio">Former tech executive who ensures our platform runs smoothly and efficiently.</p>
+                    <div class="team-social">
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">RV</div>
+                    <h3>Raj Vai</h3>
+                    <div class="team-title">Head of Sales</div>
+                    <p class="team-bio">Top-producing agent with a passion for connecting families with their dream homes.</p>
+                    <div class="team-social">
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">MJ</div>
+                    <h3>Micheal Jackson</h3>
+                    <div class="team-title">Chief Technology Officer</div>
+                    <p class="team-bio">Tech visionary leading our digital transformation and innovation.</p>
+                    <div class="team-social">
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials-section">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"RealEstateHub made selling our home so easy. Their team was professional, responsive, and got us an amazing price. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <h4>Ram</h4>
+                            <p>Sold their home in Chabhill, Ktm</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As first-time homebuyers, we were nervous. Our agent guided us through every step and found us the perfect starter home. Forever grateful!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RK</div>
+                        <div class="author-info">
+                            <h4>Radha and Krishna</h4>
+                            <p>Bought their first home</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The best real estate platform I've used. The tools are intuitive, the agents are knowledgeable, and the process was completely transparent."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PR</div>
+                        <div class="author-info">
+                        <h4>Padam Raj </h4>
+                            <p>Real Estate Investor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to Start Your Real Estate Journey?</h2>
+            <p>Whether you're buying your first home, selling your property, or just exploring options, we're here to help every step of the way.</p>
+            <div class="cta-buttons">
+                <a href="buy.html" class="btn btn-primary">Browse Properties</a>
+                <a href="sell.html" class="btn btn-outline">List Your Property</a>
+                <a href="contact.html" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>RealEstateHub</h3>
+                <p>Your trusted partner in real estate since 2015. We're here to make your real estate dreams come true.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="buy.html">Buy</a></li>
+                    <li><a href="sell.html">Sell</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Buyer's Guide</a></li>
+                    <li><a href="#">Seller's Guide</a></li>
+                    <li><a href="#">Mortgage Calculator</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                   <li>📍Babluu Real Estate </li>
+                    <li> 01 52431</li>
+                    <li>Babluu@realestatehub.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 RealEstateHub. All rights reserved. | <a href="#" style="color: #999;">Privacy Policy</a> | <a href="#" style="color: #999;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Animate stats numbers on scroll
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const value = stat.innerText;
+                if (value.includes('+')) {
+                    const num = parseInt(value.replace(/[^0-9]/g, ''));
+                    let current = 0;
+                    const increment = num / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= num) {
+                            stat.innerText = value;
+                            clearInterval(timer);
+                        } else {
+                            stat.innerText = Math.round(current).toLocaleString() + '+';
+                        }
+                    }, 20);
+                } else if (value.includes('B')) {
+                    const num = parseFloat(value.replace('B', '')) * 1000;
+                    let current = 0;
+                    const increment = num / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= num) {
+                            stat.innerText = value;
+                            clearInterval(timer);
+                        } else {
+                            stat.innerText = '$' + (current / 1000).toFixed(1) + 'B';
+                        }
+                    }, 20);
+                }
+            });
+        }
+
+        // Trigger animation when page loads
+        window.addEventListener('load', animateStats);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Store page visit in localStorage (connects to other pages)
+        const aboutVisits = JSON.parse(localStorage.getItem('aboutVisits')) || [];
+        aboutVisits.push({
+            date: new Date().toISOString(),
+            page: 'about'
+        });
+        localStorage.setItem('aboutVisits', JSON.stringify(aboutVisits));
+    </script>
+</body>
+</html>
